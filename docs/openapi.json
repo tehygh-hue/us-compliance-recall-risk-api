@@ -1,0 +1,868 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "US Compliance & Recall Risk API",
+    "description": "\n**Screen any product, brand, UPC or model against US recall data from five official free government feeds in one call.**\n\nUS Compliance & Recall Risk API unifies FDA food, drug and medical-device enforcement reports (openFDA),\nCPSC consumer product recalls (SaferProducts) and NHTSA vehicle recalls into one **risk score (0–100)** with\nan auditable point breakdown and a concrete seller / e-commerce / procurement action recommendation.\n\n### What you get\n\n- **`risk_score` (0–100)** + `risk_band` (`none` / `low` / `medium` / `high` / `critical`) computed from\n  identifier matches (brand, product name, UPC, model number), recall class (FDA Class I/II/III) and recency.\n- **`action_required`** — concrete next step (`STOP_SALE_AND_QUARANTINE` → `HOLD_AND_VERIFY` →\n  `REVIEW_AND_MONITOR` → `MONITOR` → `NO_ACTION`) with 1–4 steps for sellers, e-commerce and buyers.\n- **`recall_classes`** — Class I / II / III / unclassified counts for the **last 90 days** and the **last 365 days**\n  with the class weights used in the score (CPSC/NHTSA publish no official class, so a transparent\n  heuristic severity is applied and labelled in `severity_basis`).\n- **`affected_regions`** — normalized distribution regions (United States, Canada, International, …) and `region_scope`.\n- **`matched_recalls`** — compact recall records with official source URL, matched identifiers and points.\n- **`risk_breakdown`** — the scoring formula, per-recall components and the scoring model constants.\n\n### Endpoints\n\n| Method | Path | operationId (MCP tool name) | Purpose |\n| --- | --- | --- | --- |\n| GET | `/health` | `health_check` | Liveness probe |\n| GET | `/` | `service_index` | Service metadata + endpoint list |\n| POST | `/v1/risk-check` | `compliance_risk_check` | Risk score + action recommendation for one product |\n| POST | `/v1/recalls/search` | `search_recall_records` | Search normalized recall records by keyword / brand / UPC / model / class |\n| POST | `/v1/batch-screen` | `batch_screen_products` | Screen up to 50 SKUs in one call |\n\n### Sources (all public, keyless, no login)\n\nopenFDA food / drug / device enforcement (`api.fda.gov`), CPSC SaferProducts (`saferproducts.gov`),\nNHTSA vehicle recalls (`api.nhtsa.gov`). Stateless: nothing is stored between calls.\n\n### Notes and honest limits\n\n- Informational screening only — not legal advice. Always verify against the official notice (each recall carries its `url`).\n- NHTSA has no keyword search endpoint: outside `model_year` lookups it is scanned newest-first with a bounded\n  `nhtsa_scan` block in `evidence` (by default up to 3 pages / 300 records or a ~6 s budget; `truncated` flags coverage).\n- FDA enforcement records are limited to the most recent 100 matches per source per call.\n- Not affiliated with the FDA, CPSC or NHTSA. FDA, CPSC and NHTSA are US government agencies.\n",
+    "contact": {
+      "name": "US Compliance & Recall Risk API"
+    },
+    "license": {
+      "name": "Commercial API - RapidAPI / API.market listing"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Current host (RapidAPI / API.market gateway or direct deployment)"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Service index",
+        "description": "Service metadata, version, endpoint list and usage notes.",
+        "operationId": "service_index",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Service Index"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health check",
+        "description": "Liveness probe. Returns status, service name, version and the live source list.",
+        "operationId": "health_check",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Check"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/risk-check": {
+      "post": {
+        "tags": [
+          "compliance"
+        ],
+        "summary": "Recall risk score + action recommendation for one product",
+        "description": "Match brand / product / UPC / model against openFDA (food, drug, device), CPSC and NHTSA recalls. Returns `risk_score` (0–100), `risk_band`, `action_required` (code + steps), `recall_classes` (Class I/II/III/unclassified counts for the last 90 days and last 365 days with weights), `affected_regions`, `worst_recall`, compact `matched_recalls` and an auditable `risk_breakdown`. At least one of `brand`, `product`, `upc`, `model` is required.",
+        "operationId": "compliance_risk_check",
+        "parameters": [
+          {
+            "name": "X-RapidAPI-Proxy-Secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rapidapi-Proxy-Secret"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RiskCheckRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Risk score, band, action recommendation, class counts (90d/1y), affected regions, matched recalls and point breakdown.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Compliance Risk Check"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/recalls/search": {
+      "post": {
+        "tags": [
+          "recalls"
+        ],
+        "summary": "Search normalized US recall records",
+        "description": "Search normalized recall records from openFDA (food/drug/device), CPSC and NHTSA by keyword, brand, product, UPC, model, class or severity within a date window. At least one criterion (`keywords`, `brand`, `product`, `upc`, `model`) is required. Returns `total_matched`, `returned`, `truncated` and the `recalls` list (newest first by default, `sort=severity` for Class I first).",
+        "operationId": "search_recall_records",
+        "parameters": [
+          {
+            "name": "X-RapidAPI-Proxy-Secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rapidapi-Proxy-Secret"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Normalized recall records with class, severity, date, brand, hazard, remedy, regions and official URL.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Search Recall Records"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/batch-screen": {
+      "post": {
+        "tags": [
+          "compliance"
+        ],
+        "summary": "Screen up to 50 SKUs for recall risk in one call",
+        "description": "Run the same recall risk score for 1–50 products (`items[]` with sku, brand, product, upc, model, model_year). Returns per-item risk_score, risk_band, action_required, recall_classes and affected_regions plus a summary (band counts, highest score, items requiring action). Identical source queries inside one batch are cached and shared.",
+        "operationId": "batch_screen_products",
+        "parameters": [
+          {
+            "name": "X-RapidAPI-Proxy-Secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rapidapi-Proxy-Secret"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Per-SKU risk results sorted by risk score, plus batch summary and source evidence.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Batch Screen Products"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BatchItem": {
+        "properties": {
+          "sku": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sku",
+            "description": "Your SKU / internal id (echoed back)."
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand",
+            "description": "Brand, recalling firm or manufacturer."
+          },
+          "product": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product",
+            "description": "Product name or distinctive words."
+          },
+          "upc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upc",
+            "description": "UPC / EAN / GTIN digits."
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "Model / part number."
+          },
+          "model_year": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2035.0,
+                "minimum": 1980.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Year",
+            "description": "Vehicle model year."
+          }
+        },
+        "type": "object",
+        "title": "BatchItem"
+      },
+      "BatchRequest": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BatchItem"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Items",
+            "description": "1–50 products to screen."
+          },
+          "category": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category",
+            "description": "Optional category filter: food, drug, device, consumer_product, vehicle (or a list of them)."
+          },
+          "sources": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sources",
+            "description": "Optional explicit source list."
+          },
+          "lookback_days": {
+            "type": "integer",
+            "maximum": 730.0,
+            "minimum": 1.0,
+            "title": "Lookback Days",
+            "description": "Days back from today (UTC). Default 365.",
+            "default": 365
+          },
+          "include_recalls": {
+            "type": "boolean",
+            "title": "Include Recalls",
+            "description": "Include compact matched recalls per item.",
+            "default": false
+          },
+          "max_recalls": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Max Recalls",
+            "description": "Matched recalls per item when `include_recalls` is true.",
+            "default": 3
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "BatchRequest",
+        "examples": [
+          {
+            "summary": "Screen a small catalog",
+            "value": {
+              "items": [
+                {
+                  "brand": "Vuly Play",
+                  "product": "Vuly Play Max 2.1 Swing Sets",
+                  "sku": "SKU-001"
+                },
+                {
+                  "brand": "Smith Teamaker",
+                  "product": "Lullaby Organic Wellness Tea",
+                  "sku": "SKU-002"
+                },
+                {
+                  "brand": "Acme Nonexistent Goods",
+                  "product": "Widget",
+                  "sku": "SKU-003"
+                }
+              ],
+              "lookback_days": 365,
+              "max_recalls": 3
+            }
+          }
+        ]
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "RiskCheckRequest": {
+        "properties": {
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand",
+            "description": "Brand, recalling firm or manufacturer name (e.g. `Smith Teamaker`, `Teva`)."
+          },
+          "product": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product",
+            "description": "Product name or a few distinctive words (e.g. `MiniMed 720G Insulin Pump`)."
+          },
+          "upc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upc",
+            "description": "UPC / EAN / GTIN digits (8–14 digits). Matched against recall code/UDI/description fields."
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "Model number or part number (e.g. `MMT-1809`, `3930M74`)."
+          },
+          "model_year": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2035.0,
+                "minimum": 1980.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Year",
+            "description": "Vehicle model year. When brand + product + model_year are all given, NHTSA `recallsByVehicle` is used."
+          },
+          "category": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category",
+            "description": "Optional category filter: food, drug, device, consumer_product, vehicle (or a list of them)."
+          },
+          "sources": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sources",
+            "description": "Optional explicit source list: openfda_food, openfda_drug, openfda_device, cpsc, nhtsa. Overrides `category` narrowing."
+          },
+          "lookback_days": {
+            "type": "integer",
+            "maximum": 730.0,
+            "minimum": 1.0,
+            "title": "Lookback Days",
+            "description": "Days back from today (UTC) to search. Default 365. Risk bands always also report the last 90 days.",
+            "default": 365
+          },
+          "include_recalls": {
+            "type": "boolean",
+            "title": "Include Recalls",
+            "description": "Include the compact matched recall list in the response.",
+            "default": true
+          },
+          "max_recalls": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 0.0,
+            "title": "Max Recalls",
+            "description": "Maximum matched recalls to return (default 10).",
+            "default": 10
+          }
+        },
+        "type": "object",
+        "title": "RiskCheckRequest",
+        "examples": [
+          {
+            "summary": "Brand + product name (consumer product)",
+            "value": {
+              "brand": "Vuly Play",
+              "lookback_days": 365,
+              "product": "Vuly Play Max 2.1 Swing Sets"
+            }
+          },
+          {
+            "summary": "UPC / model / brand for an e-commerce SKU",
+            "value": {
+              "brand": "Medtronic",
+              "category": [
+                "device"
+              ],
+              "lookback_days": 365,
+              "model": "MMT-1809",
+              "product": "MiniMed 720G Insulin Pump",
+              "upc": "763000643430"
+            }
+          },
+          {
+            "summary": "Vehicle (NHTSA recallsByVehicle when model_year is given)",
+            "value": {
+              "brand": "Tesla",
+              "category": "vehicle",
+              "model_year": 2024,
+              "product": "Model 3"
+            }
+          }
+        ]
+      },
+      "SearchRequest": {
+        "properties": {
+          "keywords": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Keywords",
+            "description": "One or more keywords/phrases; a record matches when any keyword appears in its text."
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand",
+            "description": "Brand / recalling firm / manufacturer filter."
+          },
+          "product": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product",
+            "description": "Product name filter."
+          },
+          "upc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upc",
+            "description": "UPC / EAN / GTIN digits."
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "Model / part number."
+          },
+          "model_year": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2035.0,
+                "minimum": 1980.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Year",
+            "description": "Vehicle model year (NHTSA recallsByVehicle when brand + product + model_year are given)."
+          },
+          "category": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category",
+            "description": "Optional category filter: food, drug, device, consumer_product, vehicle (or a list of them)."
+          },
+          "sources": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sources",
+            "description": "Optional explicit source list (openfda_food, openfda_drug, openfda_device, cpsc, nhtsa)."
+          },
+          "lookback_days": {
+            "type": "integer",
+            "maximum": 730.0,
+            "minimum": 1.0,
+            "title": "Lookback Days",
+            "description": "Days back from `until` (default today) when `since` is not given. Default 90.",
+            "default": 90
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since",
+            "description": "Window start `YYYY-MM-DD` (overrides `lookback_days`)."
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Until",
+            "description": "Window end `YYYY-MM-DD` (default today UTC)."
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "description": "Max records returned (1–100). `total_matched` reports the full count.",
+            "default": 25
+          },
+          "min_severity": {
+            "type": "string",
+            "title": "Min Severity",
+            "description": "Minimum derived severity: any, low, medium, high. Default any.",
+            "default": "any"
+          },
+          "recall_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recall Class",
+            "description": "Exact class filter: Class I, Class II, Class III, or unclassified (CPSC/NHTSA)."
+          },
+          "sort": {
+            "type": "string",
+            "title": "Sort",
+            "description": "`date` (newest first, default) or `severity` (Class I first).",
+            "default": "date"
+          }
+        },
+        "type": "object",
+        "title": "SearchRequest",
+        "examples": [
+          {
+            "summary": "Keyword search across consumer products",
+            "value": {
+              "category": "consumer_product",
+              "keywords": "lithium battery",
+              "limit": 25,
+              "lookback_days": 365
+            }
+          },
+          {
+            "summary": "Brand search with class filter",
+            "value": {
+              "brand": "Smith Teamaker",
+              "category": [
+                "food"
+              ],
+              "lookback_days": 365,
+              "recall_class": "Class II"
+            }
+          },
+          {
+            "summary": "Explicit date window, newest first",
+            "value": {
+              "keywords": [
+                "recall",
+                "allergen"
+              ],
+              "limit": 50,
+              "since": "2026-01-01",
+              "sort": "date",
+              "until": "2026-12-23"
+            }
+          }
+        ]
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "health",
+      "description": "Liveness and service info"
+    },
+    {
+      "name": "compliance",
+      "description": "Recall risk scoring, recall search and batch screening"
+    },
+    {
+      "name": "recalls",
+      "description": "Search normalized US recall records"
+    }
+  ]
+}

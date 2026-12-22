@@ -1,0 +1,571 @@
+[
+ {
+  "RecallID": 11105,
+  "RecallNumber": "27145",
+  "RecallDate": "2026-12-17T00:00:00",
+  "Description": "This recall involves LiCB-branded lithium button cell and coin batteries. The 3V batteries are silver. The CR1225 batteries were sold in a single pack of five batteries and the CR1632 batteries were sold as two packs, each with five batteries. The brand name, “LiCB” and either “CR1225” or “CR1632” are embossed on the battery and printed on the product packaging.\n\n",
+  "URL": "https://www.cpsc.gov/Recalls/2027/LiCB-Expands-Recall-of-Button-Cell-and-Coin-Batteries-Due-to-Risk-of-Serious-Injury-or-Death-from-Battery-Ingestion-Violate-Federal-Statute-for-Child-Resistant-Packaging-of-Button-Cell-and-Coin-Batteries",
+  "Title": "LiCB Expands Recall of Button Cell and Coin Batteries Due to Risk of Serious Injury or Death from Battery Ingestion; Violate Federal Statute for Child-Resistant Packaging of Button Cell and Coin Batteries",
+  "ConsumerContact": "LiCB by email at LiCBCoinBatteryrecall@outlook.com",
+  "LastPublishDate": "2026-12-17T00:00:00",
+  "Products": [
+   {
+    "Name": "LiCB Lithium CR1225 Button Cell and CR1632 Coin 3V Batteries",
+    "Description": "",
+    "Model": "",
+    "Type": "Adapter/Power Supply/Charger/Battery",
+    "CategoryID": "1808",
+    "NumberOfUnits": "About 107,701 (including about 94,000 that were previously recalled on May 14, 2026)"
+   }
+  ],
+  "Inconjunctions": [],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/LiCB1.png?VersionId=Wo5pqzI9qtpj8BS0UJSjmu8R9VW9cCjP",
+    "Caption": "Recalled LiCB CR1225 and CR1632 3V Batteries"
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "None reported"
+   }
+  ],
+  "Manufacturers": [
+   {
+    "Name": "Guangzhou Lichengbei Battery Technology Co., Ltd., dba LiCB, of China",
+    "CompanyID": ""
+   }
+  ],
+  "Retailers": [
+   {
+    "Name": "Sold Online At:\nAmazon.com from May 2026 through September 2026 for between $4 and $7.",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [],
+  "Distributors": [],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [
+   {
+    "Country": "China"
+   }
+  ],
+  "ProductUPCs": [],
+  "Hazards": [
+   {
+    "Name": "The lithium button cell and coin batteries are not in child-resistant packaging and do not bear the warning labels required under Reese’s Law. When button cell or coin batteries are swallowed, the ingested batteries can cause serious injuries, internal chemical burns, and death.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should stop using the batteries immediately, place them in an area that children cannot access and contact LiCB for a full refund. Consumers should dispose of the batteries according to local hazardous waste guidelines.   \n\n\nNote: Button cell and coin batteries are hazardous. Batteries should be disposed of or recycled by following local hazardous waste procedures."
+   }
+  ],
+  "RemedyOptions": [
+   {
+    "Option": "Refund"
+   }
+  ]
+ },
+ {
+  "RecallID": 11072,
+  "RecallNumber": "27097",
+  "RecallDate": "2026-11-19T00:00:00",
+  "Description": "This recall involves ororo’s rechargeable lithium-ion battery packs, model PD10K-Pro. The black battery packs have a built-in USB-C cable and a digital display. “ororo” is written on the front of the battery pack. The model and a seven alphanumeric serial number starting with 67U, 685, 686 or 68A is printed on the back.",
+  "URL": "https://cpsc.gov/Recalls/2027/Ororo-Recalls-Rechargeable-Lithium-Ion-Battery-Packs-Due-to-Risk-of-Serious-Injury-from-Fire-and-Burn-Hazards",
+  "Title": "Ororo Recalls Rechargeable Lithium-Ion Battery Packs Due to Risk of Serious Injury from Fire and Burn Hazards",
+  "ConsumerContact": "Ororo at 702-751-7639 between 9 a.m. to 6 p.m. ET, Monday through Friday, email at recall@ororowear.com, or online at Ororowear.com/pd10k-pro-recall or Ororowear.com and click on “Recall” for more information.",
+  "LastPublishDate": "2026-11-19T00:00:00",
+  "Products": [
+   {
+    "Name": "Ororo PD10K-Pro Rechargeable Lithium-Ion Battery Packs",
+    "Description": "",
+    "Model": "",
+    "Type": "Battery Chargers",
+    "CategoryID": "1200",
+    "NumberOfUnits": "About 269 (In addition, about 24 were sold in Canada)"
+   }
+  ],
+  "Inconjunctions": [
+   {
+    "URL": "https://recalls-rappels.canada.ca/en/alert-recall/ororo-pd10k-pro-rechargeable-lithium-ion-battery-recalled-due-fire-hazard"
+   }
+  ],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/Ororo1.gif",
+    "Caption": "Recalled Ororo PD10K-Pro Rechargeable Lithium-ion Battery Pack"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/Ororo2.gif",
+    "Caption": "\"PD10K-Pro\" and a seven alphanumeric serial number starting with 67U, 685, 686 or 68A is printed on the back of the recalled Ororo battery packs"
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "Ororo has received one report of the battery pack overheating. No injuries have been reported."
+   }
+  ],
+  "Manufacturers": [],
+  "Retailers": [
+   {
+    "Name": "Sold Online At:\nOrorowear.com and Amazon.com from September 2026 through October 2026 for about $109.",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [
+   {
+    "Name": "Langis LLC, dba ororo, of Las Vegas, Nevada",
+    "CompanyID": ""
+   }
+  ],
+  "Distributors": [],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [
+   {
+    "Country": "China"
+   }
+  ],
+  "ProductUPCs": [],
+  "Hazards": [
+   {
+    "Name": "The recalled lithium-ion battery packs can overheat, posing a risk of serious injury from fire and burn hazards.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should stop using the battery packs immediately and contact ororo for a full refund. Consumers will be asked to go to Ororowear.com/pd10k-pro-recall to register and to receive disposal instructions. Once registered, consumers should dispose of the recalled battery packs in accordance with local and state regulations.  \n\nNote: Do not throw this recalled lithium-ion battery or device in the trash, the general recycling stream (e.g., street-level or curbside recycling bins), or used battery recycling boxes found at various retail and home improvement stores. Recalled lithium-ion batteries must be disposed of differently than other batteries, because they present a greater risk of fire. Your municipal household hazardous waste (HHW) collection center may accept this recalled lithium-ion battery or device for disposal. Before taking your battery or device to a HHW collection center, contact that office ahead of time and ask whether it accepts recalled lithium-ion batteries. If it does not, contact your municipality for further guidance."
+   }
+  ],
+  "RemedyOptions": [
+   {
+    "Option": "Refund"
+   }
+  ]
+ },
+ {
+  "RecallID": 10905,
+  "RecallNumber": "26670",
+  "RecallDate": "2026-08-06T00:00:00",
+  "Description": "This recall involves EEMB Lithium-ion Coin Battery Chargers with Rechargeable 2032 Batteries, model SKLC-0420-0040. The product includes the charger, four rechargeable 2032 lithium-ion batteries, and a USB cable. The brand name \"EEMB\" is on the front of the product and the model number \"SKLC-0420-0040\" is printed on the back.",
+  "URL": "https://www.cpsc.gov/Recalls/2026/A2batt-Recalls-EEMB-Lithium-Coin-Battery-Chargers-Due-to-Risk-of-Serious-Injury-or-Death-from-Battery-Ingestion-Violate-Mandatory-Standard-for-Consumer-Products-with-Coin-Batteries",
+  "Title": "A2batt Recalls EEMB Lithium Coin Battery Chargers Due to Risk of Serious Injury or Death from Battery Ingestion; Violate Mandatory Standard for Consumer Products with Coin Batteries",
+  "ConsumerContact": "A2batt by email at info@a2batt.com or online at www.eemb.com/Recall or www.eemb.com and click \"Charger Recall\" at the top of the page for more information.",
+  "LastPublishDate": "2026-08-07T00:00:00",
+  "Products": [
+   {
+    "Name": "EEMB Lithium-ion Coin Battery Chargers with Rechargeable 2032 Batteries",
+    "Description": "",
+    "Model": "",
+    "Type": "",
+    "CategoryID": "",
+    "NumberOfUnits": "About 4,930"
+   }
+  ],
+  "Inconjunctions": [],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/eemb-1.png",
+    "Caption": "Recalled EEMB Lithium-ion Coin Battery Charger with Rechargeable 2032 Batteries"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/eemb-2_0.png",
+    "Caption": "Recalled EEMB Lithium-ion Coin Battery Charger showing model"
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "None reported"
+   }
+  ],
+  "Manufacturers": [],
+  "Retailers": [
+   {
+    "Name": "Online at Amazon.com from August 2024 through March 2026 for about $14.",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [],
+  "Distributors": [
+   {
+    "Name": "EEMB USA, doing business as A2batt, Inc., of Redlands, California",
+    "CompanyID": ""
+   }
+  ],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [
+   {
+    "Country": "China"
+   }
+  ],
+  "ProductUPCs": [],
+  "Hazards": [
+   {
+    "Name": "The recalled battery chargers violate the mandatory standard for consumer products containing button cell or coin batteries, because the charger has lithium coin batteries that can be accessed easily by children. In addition, the coin batteries provided with the battery charger are not in child-resistant packaging, and the packaging does not have the warnings, as required by Reese's Law. When button cell or coin batteries are swallowed, the ingested batteries can cause serious injuries, internal chemical burns and death.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should stop using the charger immediately, remove the batteries and place them in an area that children cannot access. Contact A2batt to receive a full refund. Consumers will be asked to write \"RECALL\" on the charger. If batteries remain in packaging, dispose of the batteries according to local hazardous waste guidelines and provide a photo of the disposal to info@a2batt.com. Note: Button cell and coin batteries are hazardous. Batteries should be disposed of or recycled by following local hazardous waste procedures."
+   }
+  ],
+  "RemedyOptions": [
+   {
+    "Option": "Refund"
+   }
+  ]
+ },
+ {
+  "RecallID": 10845,
+  "RecallNumber": "26595",
+  "RecallDate": "2026-07-02T00:00:00",
+  "Description": "This recall involves cordless vacuum cleaners with a recalled lithium-ion battery that is housed in the handle of the device. The vacuum is sold in red, black and silver. There are two models, X-Force Flex 14.60 Animal, model number RH99A2U1 and X-Force Flex 15.60 Animal, model number RH99F2U1. The Versatile X-Force's lithium-ion battery model number is ZR0097U2 with a date code that begins with either 23 or 24. The batteries were sold separately or with the vacuum cleaners.",
+  "URL": "https://www.cpsc.gov/Recalls/2026/Rowenta-Recalls-Cordless-Vacuum-Cleaners-Due-to-Risk-of-Serious-Injury-from-fire-and-Burn-Hazards",
+  "Title": "Rowenta Recalls Cordless Vacuum Cleaners Due to Risk of Serious Injury from Fire and Burn Hazards",
+  "ConsumerContact": "Rowenta toll-free at 800-769-3682 from 8:30 a.m. to 5 p.m. ET Monday through Friday or online at https://www.rowentausa.com/recall-campaign-xforceor http://www.rowentausa.com and click on \"Recalls\" at the bottom of the page for more information.",
+  "LastPublishDate": "2026-07-03T00:00:00",
+  "Products": [
+   {
+    "Name": "Rowenta Cordless Vacuum Cleaners with lithium-ion battery",
+    "Description": "",
+    "Model": "",
+    "Type": "",
+    "CategoryID": "",
+    "NumberOfUnits": "About 3,660"
+   }
+  ],
+  "Inconjunctions": [],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/forceflex-1.png",
+    "Caption": "X-Force Flex vacuum cleaner (red, black and silver) that has the recalled lithium-ion battery in the handle"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/forceflex-2.png",
+    "Caption": "The recalled Versatile X-Force lithium-ion battery, model ZR0097U2"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/forceflex-3.png",
+    "Caption": "Location of model number, ZR0097U2, and date code starting with either 23 or 24 (affected batteries were manufactured before December 2024) on the back of the recalled battery"
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "The firm has received two reports of the lithium-ion battery overheating or not charging and an additional 65 reports globally. No injuries have been reported."
+   }
+  ],
+  "Manufacturers": [],
+  "Retailers": [
+   {
+    "Name": "Williams Sonoma, Crate & Barrel and online at Rowenta.com, Shopify.com, Amazon.com and Walmart.com from July 2023 through January 2026 for between $250 and $550.",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [
+   {
+    "Name": "Groupe SEB USA dba Rowenta USA, of Parsippany, New Jersey",
+    "CompanyID": ""
+   }
+  ],
+  "Distributors": [],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [
+   {
+    "Country": "France"
+   },
+   {
+    "Country": "China"
+   }
+  ],
+  "ProductUPCs": [],
+  "Hazards": [
+   {
+    "Name": "The recalled lithium-ion battery in the vacuum cleaner can overheat and ignite, posing a risk of serious injury from fire and burn hazards.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should stop using the vacuum immediately and remove the recalled lithium-ion battery from the handle. Visit the company's website at https://www.rowentausa.com/recall-campaign-xforce to register for the recall. Consumers will be asked to upload a photograph of the model number and date code for the battery. Upon verification that the battery is recalled, the firm will send a free replacement lithium-ion battery to the consumer. Consumers will be asked to dispose of the lithium-ion battery in accordance with local and state regulations. Note: Do not throw this recalled lithium-ion battery or device in the trash, the general recycling stream (e.g., street-level or curbside recycling bins), or used battery recycling boxes found at various retail and home improvement stores. Recalled lithium-ion batteries must be disposed of differently than other batteries, because they present a greater risk of fire. Your municipal household hazardous waste (HHW) collection center may accept this recalled lithium-ion battery or device for disposal. Before taking your battery or device to a HHW collection center, contact that office ahead of time and ask whether it accepts recalled lithium-ion batteries. If it does not, contact your municipality for further guidance."
+   }
+  ],
+  "RemedyOptions": [
+   {
+    "Option": "Repair"
+   }
+  ]
+ },
+ {
+  "RecallID": 10790,
+  "RecallNumber": "26510",
+  "RecallDate": "2026-05-28T00:00:00",
+  "Description": "This recall involves Panasonic-branded lithium coin batteries. The three-volt silver batteries were sold in clear plastic bags with one or two batteries. The brand name and \"VL2020\" are embossed on the battery. Panasonic is not alleged to have engaged in any wrongdoing.",
+  "URL": "https://www.cpsc.gov/Recalls/2026/Lithium-Coin-Batteries-Recalled-Due-to-Battery-Ingestion-Violates-Federal-Statute-for-Child-Resistant-Packaging-of-Coin-Batteries-Imported-by-Proudly-American-Store-of-Canada",
+  "Title": "Lithium Coin Batteries Recalled Due to Battery Ingestion; Violates Federal Statute for Child-Resistant Packaging of Coin Batteries; Imported by Proudly American Store, of Canada",
+  "ConsumerContact": "Proudly American Store by email at proudlyamericanstorerecall@gmail.com.",
+  "LastPublishDate": "2026-05-28T00:00:00",
+  "Products": [
+   {
+    "Name": "VL2020 Lithium Coin Batteries",
+    "Description": "",
+    "Model": "",
+    "Type": "",
+    "CategoryID": "",
+    "NumberOfUnits": "About 8,000"
+   }
+  ],
+  "Inconjunctions": [],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/panasonicbatt-1.png",
+    "Caption": "Recalled Panasonic 3V VL2020 lithium coin battery"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/panasonicbatt-2.png",
+    "Caption": "Recalled Panasonic 3V VL2020 lithium coin batteries"
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "None reported"
+   }
+  ],
+  "Manufacturers": [],
+  "Retailers": [
+   {
+    "Name": "Online at Amazon.com from May 2025 through February 2026 for about $11.",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [
+   {
+    "Name": "Proudly American Store, of Canada",
+    "CompanyID": ""
+   }
+  ],
+  "Distributors": [],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [
+   {
+    "Country": "Indonesia"
+   }
+  ],
+  "ProductUPCs": [],
+  "Hazards": [
+   {
+    "Name": "The recalled coin batteries are not in child-resistant packaging and do not bear the warning labels required under Reese's Law. When button cell or coin batteries are swallowed, the ingested batteries can cause serious injuries, internal chemical burns, and death.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should stop using the coin batteries immediately, place them in an area that children cannot access and contact Proudly American Store for a full refund. Consumers will be asked to dispose of the batteries according to local hazardous waste guidelines. Note: Button cell batteries are hazardous. Batteries should be disposed of or recycled by following local hazardous waste procedures."
+   }
+  ],
+  "RemedyOptions": [
+   {
+    "Option": "Refund"
+   }
+  ]
+ },
+ {
+  "RecallID": 10771,
+  "RecallNumber": "26484",
+  "RecallDate": "2026-05-14T00:00:00",
+  "Description": "This recall involves LiCB-branded lithium coin batteries. The three-volt silver batteries were sold in packs of two, each with five batteries. The brand name and \"CR2032\" are embossed on the battery and printed on the product packaging.",
+  "URL": "https://www.cpsc.gov/Recalls/2026/Lithium-Coin-Batteries-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Battery-Ingestion-Violates-Federal-Statute-for-Child-Resistant-Packaging-of-Coin-Batteries-Imported-and-Sold-on-Amazon-by-LiCB",
+  "Title": "Lithium Coin Batteries Recalled Due?to Risk of Serious Injury or Death from Battery Ingestion; Violates Federal Statute for Child-Resistant Packaging of Coin Batteries; Imported and Sold on Amazon by LiCB",
+  "ConsumerContact": "LiCB by email at LiCBCR2032CoinBatteryrecall@outlook.com.",
+  "LastPublishDate": "2026-05-15T00:00:00",
+  "Products": [
+   {
+    "Name": "LiCB CR2032 3V Lithium Coin Batteries",
+    "Description": "",
+    "Model": "",
+    "Type": "",
+    "CategoryID": "",
+    "NumberOfUnits": "About 94,000"
+   }
+  ],
+  "Inconjunctions": [],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/LiCB-2.png",
+    "Caption": "Recalled LiCB CR2032 3V Lithium Coin Batteries"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/LiCB-1.png",
+    "Caption": "Recalled LiCB CR2032 3V Lithium Coin Batteries"
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "None reported"
+   }
+  ],
+  "Manufacturers": [
+   {
+    "Name": "Guangzhou Lichengbei Battery Technology Co., Ltd., dba LiCB, of China",
+    "CompanyID": ""
+   }
+  ],
+  "Retailers": [
+   {
+    "Name": "Online at Amazon.com in February 2026 for about $6.",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [],
+  "Distributors": [],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [
+   {
+    "Country": "China"
+   }
+  ],
+  "ProductUPCs": [],
+  "Hazards": [
+   {
+    "Name": "The recalled coin batteries are not in child-resistant packaging and do not bear the warning labels required under Reese's Law. When button cell or coin batteries are swallowed, the ingested batteries can cause serious injuries, internal chemical burns, and death.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should stop using the coin batteries immediately, place them in an area that children cannot access, and contact LiCB for a full refund. Consumers will be asked to dispose of the batteries according to local hazardous waste guidelines. Note: Button cell and coin batteries are hazardous. Batteries should be disposed of or recycled by following local hazardous waste procedures."
+   }
+  ],
+  "RemedyOptions": [
+   {
+    "Option": "Refund"
+   }
+  ]
+ },
+ {
+  "RecallID": 10756,
+  "RecallNumber": "26465",
+  "RecallDate": "2026-05-07T00:00:00",
+  "Description": "This recall involves EEMB lithium batteries in individual pouches, models include: CR2025, CR2032, CR2450, CR2477, CR2016, CR1220, CR1225, CR1616, CR1620, CR1632 and CR2025-10. The lithium coin batteries come in a five, ten or twenty size pack. \"EEMB\" and the battery type is printed on the face of the coin battery. The white pouch has \"EEMB\" printed in the upper left corner.",
+  "URL": "https://www.cpsc.gov/Recalls/2026/EEMB-USA-Recalls-Battery-Pouches-Due-to-Risk-of-Serious-Injury-or-Death-from-Battery-Ingestion-Violate-Federal-Statute-for-Child-Resistant-Packaging-of-Coin-Batteries",
+  "Title": "EEMB USA Recalls Battery Pouches Due to Risk of Serious Injury or Death from Battery Ingestion; Violate Federal Statute for Child-Resistant Packaging of Coin Batteries",
+  "ConsumerContact": "EEMB USA by email at info@a2batt.com, or online at www.eemb.com/recall or www.eemb.com and click \"Recall\" at the top of the page for more information.",
+  "LastPublishDate": "2026-05-07T00:00:00",
+  "Products": [
+   {
+    "Name": "EEMB Lithium Battery Packs",
+    "Description": "",
+    "Model": "",
+    "Type": "",
+    "CategoryID": "",
+    "NumberOfUnits": "About 312,100"
+   }
+  ],
+  "Inconjunctions": [],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/eemb-1.jpg",
+    "Caption": "Recalled CR2025 Lithium Battery – As appears in pouch"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/eemb-2.png",
+    "Caption": "Recalled CR1616 Lithium Battery – As appears in pouch"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/eemb-3.png",
+    "Caption": "Recalled CR1620 Lithium Battery – As appears in pouch"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/eemb-4.png",
+    "Caption": "Recalled CR1632 Lithium Battery – As appears in pouch"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/eemb-5.jpg",
+    "Caption": "Recalled CR1220 Lithium Battery – As appears in pouch"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/eemb-6.jpg",
+    "Caption": "Recalled CR1220 Lithium Battery – As appears in pouch"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/eemb-7.jpg",
+    "Caption": "Recalled CR2025 Lithium Battery - Front"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/eemb-8.jpg",
+    "Caption": "Recalled CR2016 Lithium Battery - Front"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/eemb-9.jpg",
+    "Caption": "Recalled CR2025 Lithium Battery - Front"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/eemb-10.jpg",
+    "Caption": "Recalled CR2032 Lithium Battery - Front"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/eemb-11.jpg",
+    "Caption": "Recalled CR2450 Lithium Battery - Front"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/eemb-12.jpg",
+    "Caption": "Recalled CR2477 Lithium Battery - Front"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/eemb-13.jpg",
+    "Caption": "Recalled Lithium Battery - Front"
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "None reported"
+   }
+  ],
+  "Manufacturers": [],
+  "Retailers": [
+   {
+    "Name": "Online at Amazon.com from August 2023 through April 2026 for between $3 and $9.",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [],
+  "Distributors": [
+   {
+    "Name": "EEMB USA, doing business as A2batt, Inc., of Redlands, California",
+    "CompanyID": ""
+   }
+  ],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [
+   {
+    "Country": "China"
+   }
+  ],
+  "ProductUPCs": [],
+  "Hazards": [
+   {
+    "Name": "The lithium coin batteries are in pouches that are not child-resistant as required under Reese's Law. If a child swallows button cell or coin batteries, the ingested batteries can cause serious injuries, including internal chemical burns and death.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should stop using the lithium batteries immediately, place them in an area that children cannot access and contact EEMB USA to receive a full refund. Note: Button cell and coin batteries are hazardous. Batteries should be disposed of or recycled by following local hazardous waste procedures."
+   }
+  ],
+  "RemedyOptions": [
+   {
+    "Option": "Refund"
+   }
+  ]
+ }
+]

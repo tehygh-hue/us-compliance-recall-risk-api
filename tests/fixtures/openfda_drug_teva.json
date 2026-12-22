@@ -1,0 +1,259 @@
+{
+ "meta": {
+  "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+  "terms": "https://open.fda.gov/terms/",
+  "license": "https://open.fda.gov/license/",
+  "last_updated": "2026-12-16",
+  "results": {
+   "skip": 0,
+   "limit": 3,
+   "total": 17
+  }
+ },
+ "results": [
+  {
+   "status": "Ongoing",
+   "city": "Parsippany",
+   "state": "NJ",
+   "country": "United States",
+   "classification": "Class II",
+   "openfda": {
+    "application_number": [
+     "ANDA210317"
+    ],
+    "brand_name": [
+     "OCTREOTIDE ACETATE"
+    ],
+    "generic_name": [
+     "OCTREOTIDE ACETATE"
+    ],
+    "manufacturer_name": [
+     "Teva Pharmaceuticals, Inc."
+    ],
+    "product_ndc": [
+     "0480-9257",
+     "0480-9259",
+     "0480-9262"
+    ],
+    "product_type": [
+     "HUMAN PRESCRIPTION DRUG"
+    ],
+    "route": [
+     "INTRAMUSCULAR"
+    ],
+    "rxcui": [
+     "898589",
+     "898601",
+     "898605"
+    ],
+    "spl_id": [
+     "2e77a034-b0ae-4694-8ac0-ae1319754d3a"
+    ],
+    "spl_set_id": [
+     "d9739ea6-74de-4a41-a806-6e827a23cedb"
+    ],
+    "package_ndc": [
+     "0480-9257-08",
+     "0480-9256-01",
+     "0480-9263-21",
+     "0480-9259-08",
+     "0480-9258-01",
+     "0480-9262-08",
+     "0480-9260-01"
+    ],
+    "is_original_packager": [
+     true
+    ]
+   },
+   "product_type": "Drugs",
+   "event_id": "98609",
+   "recalling_firm": "Teva Pharmaceuticals USA, Inc",
+   "address_1": "400 Interpace Pkwy Bldg A",
+   "address_2": "",
+   "postal_code": "07054-1120",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "initial_firm_notification": "Letter",
+   "distribution_pattern": "Nationwide in the USA",
+   "recall_number": "D-0405-2026",
+   "product_description": "Octreotide Acetate for Injectable Suspension, for gluteal intramuscular use, 20 mg, Single-dose 8 mL vial in Kit, Rx only, Manufactured in Greece BY: Pharmathen International S.A, Rodopi, 693 00 Greece, Manufactured For: TEVA Pharmaceuticals, Parsippany, NJ 07054, NDC 0480-9259-08.",
+   "product_quantity": "19,869 Cartons",
+   "reason_for_recall": "Lack of Assurance of Sterility: Quality system deficiencies identified during a routine U.S Food and Drug Administration (FDA) inspection at the contract manufacturer.",
+   "recall_initiation_date": "20260317",
+   "center_classification_date": "20260327",
+   "report_date": "20260401",
+   "code_info": "Lot: 4401491, 4401600, 4401603, 4401629, Exp.: 9/31/2026; 4500594, 4500786, 4500920, 4501007, 4501462, Exp.: 3/31/2027.",
+   "more_code_info": ""
+  },
+  {
+   "status": "Ongoing",
+   "city": "Parsippany",
+   "state": "NJ",
+   "country": "United States",
+   "classification": "Class II",
+   "openfda": {
+    "application_number": [
+     "ANDA071525"
+    ],
+    "brand_name": [
+     "TRAZODONE HYDROCHLORIDE"
+    ],
+    "generic_name": [
+     "TRAZODONE HYDROCHLORIDE"
+    ],
+    "manufacturer_name": [
+     "Teva Pharmaceuticals USA, Inc."
+    ],
+    "product_ndc": [
+     "50111-450",
+     "50111-560",
+     "50111-561"
+    ],
+    "product_type": [
+     "HUMAN PRESCRIPTION DRUG"
+    ],
+    "route": [
+     "ORAL"
+    ],
+    "substance_name": [
+     "TRAZODONE HYDROCHLORIDE"
+    ],
+    "rxcui": [
+     "856364",
+     "856373",
+     "856377"
+    ],
+    "spl_id": [
+     "3313a8d0-eb39-47a4-b476-0973aad30e02"
+    ],
+    "spl_set_id": [
+     "4006d439-e2de-4590-82e9-fc9d56e3ec1b"
+    ],
+    "package_ndc": [
+     "50111-560-01",
+     "50111-560-02",
+     "50111-560-03",
+     "50111-561-01",
+     "50111-561-02",
+     "50111-561-03",
+     "50111-450-01",
+     "50111-450-02"
+    ],
+    "is_original_packager": [
+     true
+    ],
+    "upc": [
+     "0350111450011"
+    ],
+    "unii": [
+     "6E8ZO8LRNM"
+    ]
+   },
+   "product_type": "Drugs",
+   "event_id": "99734",
+   "recalling_firm": "Teva Pharmaceuticals USA, Inc",
+   "address_1": "400 Interpace Pkwy Bldg A",
+   "address_2": "N/A",
+   "postal_code": "07054-1120",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "initial_firm_notification": "Letter",
+   "distribution_pattern": "U.S. Nationwide",
+   "recall_number": "D-0834-2026",
+   "product_description": "traZODone Hydrochloride Tablets, USP, 50 mg, Rx only, 100 Tablets, Manufactured in Croatia By: Pliva Hrvatska d.o.o, Zagreb, Croatia, Manufactured For: Teva Pharmaceuticals, Parsippany, NJ 07054, NDC 50111-560-01",
+   "product_quantity": "175,392 bottles",
+   "reason_for_recall": "Presence of Foreign Tablets/Capsules",
+   "recall_initiation_date": "20260824",
+   "center_classification_date": "20260908",
+   "report_date": "20260909",
+   "code_info": "Lot: 1394026, Exp. 02/2028.",
+   "more_code_info": ""
+  },
+  {
+   "status": "Ongoing",
+   "city": "Parsippany",
+   "state": "NJ",
+   "country": "United States",
+   "classification": "Class II",
+   "openfda": {
+    "application_number": [
+     "ANDA090873"
+    ],
+    "brand_name": [
+     "CLONIDINE TRANSDERMAL SYSTEM"
+    ],
+    "generic_name": [
+     "CLONIDINE"
+    ],
+    "manufacturer_name": [
+     "Actavis Pharma, Inc."
+    ],
+    "product_ndc": [
+     "0591-3508",
+     "0591-3509",
+     "0591-3510"
+    ],
+    "product_type": [
+     "HUMAN PRESCRIPTION DRUG"
+    ],
+    "route": [
+     "TRANSDERMAL"
+    ],
+    "substance_name": [
+     "CLONIDINE"
+    ],
+    "rxcui": [
+     "998671",
+     "998675",
+     "998679"
+    ],
+    "spl_id": [
+     "996f475b-4f8b-4487-b5c1-6e5c4f284045"
+    ],
+    "spl_set_id": [
+     "99a59495-2a48-4276-bbe3-cdd55a45aba4"
+    ],
+    "package_ndc": [
+     "0591-3508-54",
+     "0591-3508-04",
+     "0591-3509-54",
+     "0591-3509-04",
+     "0591-3510-54",
+     "0591-3510-04"
+    ],
+    "is_original_packager": [
+     true
+    ],
+    "nui": [
+     "N0000009918",
+     "N0000175554"
+    ],
+    "pharm_class_moa": [
+     "Adrenergic alpha2-Agonists [MoA]"
+    ],
+    "pharm_class_epc": [
+     "Central alpha-2 Adrenergic Agonist [EPC]"
+    ],
+    "unii": [
+     "MN3L5RMN02"
+    ]
+   },
+   "product_type": "Drugs",
+   "event_id": "98614",
+   "recalling_firm": "Teva Pharmaceuticals USA, Inc",
+   "address_1": "400 Interpace Pkwy Bldg A",
+   "address_2": "",
+   "postal_code": "07054-1120",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "initial_firm_notification": "Letter",
+   "distribution_pattern": "Within U.S",
+   "recall_number": "D-0473-2026",
+   "product_description": "Clonidine Transdermal System, USP, 0.2 mg/day, supplied in cartons of 4 Systems and 4 Adhesive Covers, Rx only, Manufactured by: Actavis Laboratories UT Inc., Salt Lake City, UT 84108, Distributed by: Actavis Pharma, Inc, Parsippany, NJ, NDC 0591-3509-04 carton, NDC 0591-3509-54 pouch",
+   "product_quantity": "62,136 Cartons",
+   "reason_for_recall": "CGMP Deviations: use of an unapproved raw material",
+   "recall_initiation_date": "20260319",
+   "center_classification_date": "20260413",
+   "report_date": "20260415",
+   "code_info": "Lot: 100060002, Exp.: 07/2026; 100066802, Exp.: 05/2027",
+   "more_code_info": ""
+  }
+ ]
+}
