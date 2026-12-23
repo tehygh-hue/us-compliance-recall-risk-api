@@ -11,7 +11,7 @@ Copy-paste copy for the RapidAPI Hub listing form. Everything below is English (
 | **One-line summary** | Screen any product, brand, UPC or model against FDA + CPSC + NHTSA recalls — risk score + actions |
 | **Category** | Business → Compliance & Risk (secondary: Data) |
 | **Tags / keywords** | recall, compliance, fda, openfda, cpsc, nhtsa, product safety, ecommerce, amazon seller, supply chain, risk score, upc, mcp |
-| **Base URL** | `https://us-compliance-recall-risk-api.onrender.com` (replace with your Render URL) |
+| **Base URL** | `https://us-compliance-recall-risk-api.onrender.com` |
 | **OpenAPI import** | Upload `docs/openapi.json` (RapidAPI → Add API → Import OpenAPI) |
 | **Auth** | API Key (RapidAPI managed: `X-RapidAPI-Key` + `X-RapidAPI-Host`) |
 | **Proxy secret** | Optional `X-RapidAPI-Proxy-Secret` (set `RAPIDAPI_PROXY_SECRET` on the server and the same value in RapidAPI's Secret Headers) |

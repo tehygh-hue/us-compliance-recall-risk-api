@@ -1,0 +1,1 @@
+{"status":"ok","service":"us-compliance-recall-risk","version":"1.0.0","sources":["openfda_food","openfda_drug","openfda_device","cpsc","nhtsa"]}

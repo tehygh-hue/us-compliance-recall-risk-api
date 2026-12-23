@@ -11,7 +11,7 @@ English listing copy for API.market (20% fee, same-day payout, auto-generated MC
 | **Category** | Business / Compliance & Risk (secondary: Data / Safety) |
 | **Tags** | recall, compliance, fda, openfda, cpsc, nhtsa, product-safety, ecommerce, seller, supply-chain, risk-score, mcp, ai-agent |
 | **OpenAPI spec** | `docs/openapi.json` (OpenAPI 3.1, stable operationIds) |
-| **Base URL for listing** | `https://us-compliance-recall-risk-api.onrender.com` (replace with your Render URL) |
+| **Base URL for listing** | `https://us-compliance-recall-risk-api.onrender.com` |
 | **Health check** | `GET /health` |
 | **Auth** | API.market managed key (the header API.market shows in your dashboard, e.g. `Authorization: Bearer $API_MARKET_KEY`) |
 
