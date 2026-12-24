@@ -14,7 +14,7 @@
 | --- | --- |
 | Base URL | https://us-compliance-recall-risk-api.onrender.com |
 | 헬스 체크 | https://us-compliance-recall-risk-api.onrender.com/health — HTTP 200 `{"status":"ok", ...}` (2026-12-25 실측) |
-| 문서 / OpenAPI | https://us-compliance-recall-risk-api.onrender.com/docs · https://us-compliance-recall-risk-api.onrender.com/openapi.json (저장소 `docs/openapi.json`과 동일) |
+| 문서 / OpenAPI | https://us-compliance-recall-risk-api.onrender.com/docs · https://us-compliance-recall-risk-api.onrender.com/openapi.json (저장소 `docs/openapi.json`이 정본 · 2026-12-25 갱신, 다음 Render 배포 후 라이브 `/openapi.json`에 반영) |
 | API.market | https://api.market/store/workflowrefugee/us-compliance-recall-risk — **In Review** (2026-12-24 재제출 · 승인 전에는 404) |
 | MCP 엔드포인트 | https://prod.api.market/api/mcp/workflowrefugee/us-compliance-recall-risk (API.market 승인 후 활성) |
 | 카탈로그(허브) | https://tehygh-hue.github.io/b2b-api-mcp-hub/#us-compliance-recall-risk |
