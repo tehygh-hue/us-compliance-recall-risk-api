@@ -8,6 +8,37 @@
 
 > Informational screening only — not legal advice. Independent tool, not affiliated with the FDA, CPSC or NHTSA.
 
+## 라이브 서비스 · 배포 상태 (2026-12-25)
+
+| 항목 | 값 |
+| --- | --- |
+| Base URL | https://us-compliance-recall-risk-api.onrender.com |
+| 헬스 체크 | https://us-compliance-recall-risk-api.onrender.com/health — HTTP 200 `{"status":"ok", ...}` (2026-12-25 실측) |
+| 문서 / OpenAPI | https://us-compliance-recall-risk-api.onrender.com/docs · https://us-compliance-recall-risk-api.onrender.com/openapi.json (저장소 `docs/openapi.json`과 동일) |
+| API.market | https://api.market/store/workflowrefugee/us-compliance-recall-risk — **In Review** (2026-12-24 재제출 · 승인 전에는 404) |
+| MCP 엔드포인트 | https://prod.api.market/api/mcp/workflowrefugee/us-compliance-recall-risk (API.market 승인 후 활성) |
+| 카탈로그(허브) | https://tehygh-hue.github.io/b2b-api-mcp-hub/#us-compliance-recall-risk |
+
+### 빠른 실행 (라이브)
+
+```bash
+curl -X POST "https://us-compliance-recall-risk-api.onrender.com/v1/risk-check" \
+  -H "Content-Type: application/json" \
+  -d '{"brand": "Vuly Play", "product": "Vuly Play Max 2.1 Swing Sets", "category": "consumer_product", "lookback_days": 365}'
+```
+
+위 Render URL로 직접 호출하면 인증 헤더 없이 동작한다(2026-12-25 실측). API.market 게이트웨이 경유 시에는 API.market 대시보드가 알려준 인증 헤더를 붙인다.
+
+### 요금제 (API.market, 2026-12-24 기준)
+
+| 플랜 | 가격 | 호출 한도 | 초과 처리 | 대상 |
+| --- | --- | --- | --- | --- |
+| **Free trial** | $0 | 50 calls / 7일 | HARD — 초과 호출 없음 | 평가용, 엔드포인트 5개 전부 |
+| **Pro** | $19 / mo | 1,000 calls / mo | HARD | Sellers / small catalogs (1 batch call screens 50 SKUs) |
+| **Ultra** | $49 / mo | 5,000 calls / mo | HARD | Agencies / compliance teams / monitoring |
+
+RapidAPI 리스팅 초안(`RAPIDAPI_LISTING.md`)의 사다리는 별도다: Free 20/mo · Pro $19/mo 1,000 · Ultra $49/mo 5,000 (아직 미제출).
+
 ## 엔드포인트
 
 | Method | Path | operationId (MCP 툴명) | 설명 |
@@ -112,8 +143,8 @@ docker run -p 8000:8000 -e PORT=8000 us-compliance-recall-risk-api
 
 ## 마켓플레이스 등록
 
-- **RapidAPI**: `RAPIDAPI_LISTING.md` + `docs/openapi.json` 업로드 (Free 20/mo · Pro $19/mo 1,000 · Ultra $49/mo 5,000)
-- **API.market**: `API_MARKET_LISTING.md` + `docs/openapi.json` (operationId 고정 → MCP 툴 자동 생성, 20% 수수료·당일 정산)
+- **RapidAPI** (제출 전 초안): `RAPIDAPI_LISTING.md` + `docs/openapi.json` 업로드 (Free 20/mo · Pro $19/mo 1,000 · Ultra $49/mo 5,000)
+- **API.market** (**In Review**, 2026-12-24 재제출): `API_MARKET_LISTING.md` + `docs/openapi.json` (operationId 고정 → MCP 툴 자동 생성, 20% 수수료·당일 정산)
 - **Zyla**: 같은 `docs/openapi.json` 사용
 
 ## 소스·한계 (정직 고지)
