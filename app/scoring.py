@@ -175,6 +175,7 @@ def _record_blobs(rec: dict[str, Any]) -> tuple[str, str, str, str, str]:
             [
                 rec.get("title") or "",
                 rec.get("product_name") or "",
+                " ".join(rec.get("product_names") or []),
                 rec.get("product_description") or "",
             ]
         )
@@ -530,6 +531,12 @@ def _openfda_clauses(ids: dict[str, Any], keywords: list[str]) -> list[str]:
 
 
 def _cpsc_param_queries(ids: dict[str, Any], keywords: list[str], fast: bool = False) -> list[dict[str, str]]:
+    """CPSC server-side queries for identifiers only.
+
+    The SaferProducts REST API has no hazard filter (``Hazard=`` returns nothing) and its
+    description filter only reads the top-level Description, so keyword search is done
+    locally over title + products + hazards + description after reading the window once.
+    """
     queries: list[dict[str, str]] = []
     brand = safe_term(ids.get("brand"))
     product = safe_term(ids.get("product"))
@@ -551,15 +558,6 @@ def _cpsc_param_queries(ids: dict[str, Any], keywords: list[str], fast: bool = F
         queries.append({"RecallTitle": model})
         if not fast:
             queries.append({"RecallDescription": model})
-    for kw in keywords[:3]:
-        v = safe_term(kw)
-        if not v:
-            continue
-        queries.append({"RecallTitle": v})
-        queries.append({"ProductName": v})
-        if not fast:
-            queries.append({"RecallDescription": v})
-            queries.append({"Hazard": v})
 
     seen: set[tuple[tuple[str, str], ...]] = set()
     deduped: list[dict[str, str]] = []
@@ -618,8 +616,16 @@ def fetch_candidates(
                         source_recs.append(rec)
             elif source == "cpsc":
                 merged: dict[str, dict[str, Any]] = {}
-                for q in _cpsc_param_queries(ids, keywords, fast=fast):
-                    for raw in sc.query_cpsc(q, since, until):
+                if ids:
+                    for q in _cpsc_param_queries(ids, keywords, fast=fast):
+                        for raw in sc.query_cpsc(q, since, until):
+                            rid = clean_text(raw.get("RecallNumber") or raw.get("RecallID"))
+                            if rid and rid not in merged:
+                                merged[rid] = raw
+                if keywords:
+                    # CPSC cannot filter hazard/product text server-side: read the whole date window
+                    # (cached by TTL) and let the keyword matcher read title, products, hazards, description.
+                    for raw in sc.query_cpsc({}, since, until):
                         rid = clean_text(raw.get("RecallNumber") or raw.get("RecallID"))
                         if rid and rid not in merged:
                             merged[rid] = raw
@@ -663,12 +669,22 @@ def fetch_candidates(
         if rec["id"] not in deduped:
             deduped[rec["id"]] = rec
 
+    partial_reasons: list[str] = [f"{f['source']}: {f['error']}" for f in failed]
+    if nhtsa_scan is not None and nhtsa_scan.get("mode") == "recent_scan" and not nhtsa_scan.get("window_covered", True):
+        partial_reasons.append(
+            f"NHTSA coverage incomplete: newest-first scan stopped after {nhtsa_scan.get('pages_fetched')} page(s) "
+            f"({nhtsa_scan.get('records_in_window')} records, oldest {nhtsa_scan.get('oldest_record_date')}) "
+            f"before reaching the window start {since.isoformat()}; pass `model_year` with brand+product "
+            f"for a full recallsByVehicle lookup."
+        )
     evidence: dict[str, Any] = {
         "sources_checked": checked,
         "sources_failed": failed,
         "records_scanned": scanned,
-        "partial": bool(failed),
+        "partial": bool(partial_reasons),
     }
+    if partial_reasons:
+        evidence["partial_reasons"] = partial_reasons
     if nhtsa_scan is not None:
         evidence["nhtsa_scan"] = nhtsa_scan
     return list(deduped.values()), evidence
@@ -808,6 +824,27 @@ def risk_check_core(
         result["matched_recalls_truncated"] = len(matched) > max_recalls
     else:
         result["matched_recalls"] = []
+
+    result["partial"] = bool(evidence.get("partial"))
+    if evidence.get("partial_reasons"):
+        result["partial_reasons"] = evidence["partial_reasons"]
+    if result["partial"] and band in ("none", "low"):
+        # Coverage was incomplete: do not present an incomplete scan as a clean NO_ACTION.
+        result["action_required"] = {
+            "code": "INCOMPLETE_COVERAGE",
+            "priority": "P3_LOW",
+            "summary": (
+                "Incomplete coverage: part of the selected sources or window could not be scanned, "
+                "so a clean result is not confirmed."
+            ),
+            "steps": [
+                "Treat this score as unconfirmed: coverage was incomplete (see `partial_reasons`).",
+                "Narrow `category` to the product's source, or pass `model_year` with brand+product for NHTSA.",
+                "Re-run the check before relying on a no-recall result.",
+            ],
+        }
+        if "partial_reasons" in result:
+            result["action_required"]["steps"] = result["action_required"]["steps"][:4]
 
     return result
 
@@ -974,6 +1011,7 @@ def batch_screen_core(
     requires_action = 0
     sources_checked: list[str] = []
     sources_failed: list[dict[str, str]] = []
+    partial_reasons: list[str] = []
     failures_by_source: dict[str, str] = {}
 
     for idx, item in enumerate(items):
@@ -1002,6 +1040,9 @@ def batch_screen_core(
         except SourceUnavailable as exc:
             raise SourceUnavailable(str(exc)) from exc
 
+        for reason in core["evidence"].get("partial_reasons", []):
+            if reason not in partial_reasons:
+                partial_reasons.append(reason)
         for s in core["evidence"]["sources_checked"]:
             if s not in sources_checked:
                 sources_checked.append(s)
@@ -1048,13 +1089,15 @@ def batch_screen_core(
             "highest_risk_score": highest,
             "items_requiring_action": requires_action,
             "sources_checked": sources_checked,
-            "partial": bool(sources_failed),
+            "partial": bool(sources_failed or partial_reasons),
+            **({"partial_reasons": partial_reasons} if partial_reasons else {}),
         },
         "results": results,
         "evidence": {
             "sources_checked": sources_checked,
             "sources_failed": sources_failed,
-            "partial": bool(sources_failed),
+            "partial": bool(sources_failed or partial_reasons),
+            **({"partial_reasons": partial_reasons} if partial_reasons else {}),
         },
         "disclaimer": DISCLAIMER,
     }

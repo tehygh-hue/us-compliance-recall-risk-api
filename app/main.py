@@ -64,8 +64,12 @@ NHTSA vehicle recalls (`api.nhtsa.gov`). Stateless: nothing is stored between ca
 ### Notes and honest limits
 
 - Informational screening only — not legal advice. Always verify against the official notice (each recall carries its `url`).
+- CPSC keyword search reads the full recall feed for the window and matches locally on title, product names,
+  hazards and description (the SaferProducts REST API has no hazard filter).
 - NHTSA has no keyword search endpoint: outside `model_year` lookups it is scanned newest-first with a bounded
-  `nhtsa_scan` block in `evidence` (by default up to 3 pages / 300 records or a ~6 s budget; `truncated` flags coverage).
+  `nhtsa_scan` block in `evidence` (by default up to 3 pages / 300 records or a ~6 s budget). When that scan does
+  not reach the start of the window, `partial` is `true` with a `partial_reasons` note and a clean no-recall
+  result is reported as `INCOMPLETE_COVERAGE` instead of `NO_ACTION`.
 - FDA enforcement records are limited to the most recent 100 matches per source per call.
 - Not affiliated with the FDA, CPSC or NHTSA. FDA, CPSC and NHTSA are US government agencies.
 """

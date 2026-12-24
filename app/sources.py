@@ -590,6 +590,7 @@ def normalize_cpsc(raw: dict[str, Any]) -> dict[str, Any] | None:
         "recall_id": recall_number,
         "title": truncate(title, 240),
         "product_name": truncate(product_name, 200),
+        "product_names": [truncate(n, 200) for n in product_names[:10]],
         "brand": truncate(brand, 120),
         "product_description": truncate(description, 700),
         "hazard": truncate(hazard, 500),

@@ -46,6 +46,7 @@ NHTSA_FLAT = _load("nhtsa_flat.json")
 NHTSA_VEHICLE = _load("nhtsa_vehicle_tesla.json")
 
 CPSC_ROWS = CPSC_VULY + CPSC_LITHIUM
+CPSC_HAZARD_BATTERY = _load("cpsc_hazard_battery.json")
 
 
 # --------------------------------------------------------------------------- #
@@ -56,6 +57,8 @@ class FakeSources:
         self.calls: list[str] = []
         self.fail_paths: set[str] = set()  # e.g. {"/device/enforcement.json"}
         self.fail_hosts: set[str] = set()  # e.g. {"api.nhtsa.gov"}
+        self.extra_cpsc: list[dict[str, Any]] = []  # extra CPSC rows for a single test
+        self.nhtsa_flat_rows: list[dict[str, Any]] = NHTSA_FLAT["results"]
 
     # ---- helpers ------------------------------------------------------- #
     def _should_fail(self, request: httpx.Request) -> bool:
@@ -92,7 +95,7 @@ class FakeSources:
         return ""
 
     def _cpsc(self, params: dict[str, str]) -> list[dict[str, Any]]:
-        rows = list(CPSC_ROWS)
+        rows = list(CPSC_ROWS) + list(self.extra_cpsc)
         start = params.get("RecallDateStart")
         end = params.get("RecallDateEnd")
         if start:
@@ -157,7 +160,7 @@ class FakeSources:
             if path == "/recalls":
                 offset = int(params.get("offset", "0"))
                 max_rows = int(params.get("max", "100"))
-                rows = NHTSA_FLAT["results"][offset : offset + max_rows]
+                rows = self.nhtsa_flat_rows[offset : offset + max_rows]
                 return httpx.Response(200, json={"meta": NHTSA_FLAT["meta"], "results": rows})
             return httpx.Response(404, json={"error": "not found"})
 
@@ -943,3 +946,64 @@ def test_live_health_and_errors():
     with TestClient(app) as c:
         assert c.get("/health").json()["status"] == "ok"
         assert c.post("/v1/risk-check", json={}).status_code == 422
+
+
+# --------------------------------------------------------------------------- #
+# reviewer fixes (2026-12-24)
+# --------------------------------------------------------------------------- #
+
+def test_reviewer_cpsc_keyword_reads_hazard_and_product_text(client, fake: FakeSources):
+    fake.extra_cpsc = CPSC_HAZARD_BATTERY
+    r = client.post(
+        "/v1/recalls/search",
+        json={"keywords": ["battery"], "category": ["consumer_product"], "lookback_days": 365, "limit": 100},
+    )
+    assert r.status_code == 200
+    j = r.json()
+    ids = {x["recall_id"] for x in j["recalls"]}
+    # 27056 / 27131 / 27153 say "battery" only in the hazard text (not in the title)
+    assert {"27056", "27131", "27153"} <= ids
+    for rec in j["recalls"]:
+        if rec["recall_id"] in {"27056", "27131", "27153"}:
+            assert "battery" in rec["hazard"].lower()
+            assert "battery" not in rec["product_name"].lower()
+
+
+def test_reviewer_nhtsa_truncated_scan_sets_partial_and_no_clean_no_action(client, fake: FakeSources):
+    # 350 recent NHTSA records: the default 3-page (300 record) scan cannot reach the window start.
+    fake.nhtsa_flat_rows = [
+        {
+            "campaignId": f"26V{i:06d}",
+            "manufacturerName": "Some Other Maker",
+            "subject": "Unrelated component",
+            "description": "unrelated",
+            "consequence": "none",
+            "correctiveAction": "inspect",
+            "recall573Date": "2026-12-01T00:00:00",
+            "potaff": 10,
+        }
+        for i in range(350)
+    ]
+    r = client.post(
+        "/v1/risk-check",
+        json={"brand": "Nonexistent Brand Zzz", "category": ["vehicle"], "lookback_days": 365},
+    )
+    assert r.status_code == 200
+    j = r.json()
+    ev = j["evidence"]
+    assert ev["nhtsa_scan"]["window_covered"] is False
+    assert ev["nhtsa_scan"]["truncated"] is True
+    assert ev["partial"] is True
+    assert j["partial"] is True
+    assert any("NHTSA coverage incomplete" in x for x in j["partial_reasons"])
+    assert j["action_required"]["code"] == "INCOMPLETE_COVERAGE"
+    assert j["risk_band"] == "none"
+
+
+def test_reviewer_nhtsa_full_window_stays_not_partial(client):
+    r = client.post("/v1/risk-check", json={"brand": "Winnebago", "lookback_days": 365})
+    assert r.status_code == 200
+    j = r.json()
+    assert j["evidence"]["partial"] is False
+    assert j["partial"] is False
+    assert j["action_required"]["code"] == "HOLD_AND_VERIFY"
